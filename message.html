@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Message</title>
+
+<style>
+html, body{
+  margin:0;
+  padding:0;
+  height:100%;
+  overflow-y:auto; /* allow vertical scrolling */
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:Arial;
+  text-align:center;
+}
+
+.container{
+  padding:20px;
+  max-width:700px;
+  margin:auto;
+}
+
+h1{
+  font-size:7vw;
+  margin-bottom:10px;
+}
+
+#message{
+  font-size:3.5vw; /* smaller for readability */
+  line-height:1.5;
+  margin-top:20px;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  font-size:5vw;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#ff4081;
+  font-weight:bold;
+}
+
+.heart{
+  position:fixed;
+  color:red;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:-1; /* keep confetti behind content */
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop id="music">
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1>🎂 Happy Birthday Kushi 🎂</h1>
+
+  <p id="message"></p>
+
+  <button id="seeBtn">See Something</button>
+</div>
+
+<script>
+// Confetti
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let confetti=[];
+for(let i=0;i<150;i++){
+  confetti.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*6+4,
+    color:`hsl(${Math.random()*360},100%,50%)`
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confetti.forEach(c=>{
+    ctx.fillStyle=c.color;
+    ctx.fillRect(c.x,c.y,c.size,c.size);
+    c.y+=2;
+    if(c.y>canvas.height){ c.y=0; c.x=Math.random()*canvas.width; }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Floating hearts
+function createHeart(){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+10+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,500);
+
+// Typing your exact message
+const text = "I just want to say how lucky I am to have a friend like you. This whole year we were together almost every time. Those small moments actually became some of the best memories for me. Thank you for always being there, making school days more fun, and being such an amazing best friend. I hope this year brings you lots of happiness, success, and everything you wish for. Happy Birthday once again, Kushi! 🎂🥳";
+
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter,30);
+  }
+}
+typeWriter();
+
+// See Something button → Page 4
+document.getElementById("seeBtn").addEventListener("click",()=>{
+  window.location.href="images.html";
+});
+
+// Play music if blocked
+document.getElementById("music").play().catch(()=>{});
+</script>
+
+</body>
+</html>
